@@ -1,26 +1,71 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #0f0d0c;
+  --foreground: #f5f0eb;
+  --surface: #1a1714;
+  --surface-elevated: #242019;
+  --muted: #9a928a;
+  --accent: #e8a838;
+  --accent-hover: #f0bc5a;
+  --accent-muted: #c45c26;
+  --border: #2e2a26;
+  --border-subtle: #1f1c19;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-muted: var(--accent-muted);
+  --color-border: var(--border);
+  --color-border-subtle: var(--border-subtle);
+  --font-sans: var(--font-dm-sans);
+  --font-display: var(--font-syne);
+  --font-family-display: var(--font-syne), system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-dm-sans), system-ui, sans-serif;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--accent) 35%, transparent);
+  color: var(--foreground);
+}
+
+.gradient-hero {
+  background:
+    radial-gradient(ellipse 80% 60% at 50% -10%, color-mix(in srgb, var(--accent) 18%, transparent), transparent),
+    radial-gradient(ellipse 50% 40% at 90% 20%, color-mix(in srgb, var(--accent-muted) 12%, transparent), transparent),
+    var(--background);
+}
+
+.artist-gradient-1 { background: linear-gradient(135deg, #2d1f3d 0%, #1a1028 100%); }
+.artist-gradient-2 { background: linear-gradient(135deg, #1f2d1a 0%, #0f1a0c 100%); }
+.artist-gradient-3 { background: linear-gradient(135deg, #2d1a1a 0%, #1a0f0f 100%); }
+.artist-gradient-4 { background: linear-gradient(135deg, #1a2d2d 0%, #0f1a1a 100%); }
+.artist-gradient-5 { background: linear-gradient(135deg, #2d2a1a 0%, #1a180f 100%); }
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
 }
